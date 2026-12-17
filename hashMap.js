@@ -3,6 +3,7 @@ class HashMap {
         this.loadFactor = loadFactor;
         this.capacity = 16;
         this.hashMap = [];
+        this.size = 0;
     }
 
     getLoadFactor() {
@@ -21,26 +22,52 @@ class HashMap {
             hashCode = primeNumber * hashCode + key.charCodeAt(i);
             hashCode = hashCode % this.capacity;
         }
-        console.log(hashCode);
+
         return hashCode;
     }
 
     set(key, value) {
-        //check load factor;
+        //check load factor and double it
 
         const index = this.hash(key);
 
-        if (index < 0 || index >= this.capacity) {
-            throw new Error("Trying to access index out of bounds");
-        } else {
-            this.hashMap[index] = value;
-        }
-        
-        console.log(this.hashMap);
+        for (let i = 0; i < this.capacity; i++) {
 
-        //Do the colision part 
+            if (index < 0 || index >= this.capacity) {
+                throw new Error("Trying to access index out of bounds");
+            } 
+
+            console.log(i);
+            console.log(index);
+
+            if (this.hashMap[index+i] === undefined) {
+                this.hashMap[index+i] = [key, value];
+                i = undefined;
+                console.log('exited')
+
+            } else if (this.hashMap[index] !== undefined) { //Checks for same key to update value
+                if(this.hashMap[index][0] === key){       
+                    console.log('matched');
+                    this.hashMap[index] = [key, value];
+                    i = undefined;
+                }
+            }
+        }
+
+
+
+
+
+
+        //Need logic for collision
+        
+        
+        console.log(this.hashMap)
     }
 };
 
 const myHash = new HashMap;
 myHash.set("grillgrut", "Dylan Silva");
+myHash.set("grillgrut", "Dylan Sil");
+myHash.set("rhrt", "Briain Bruh") 
+myHash.set("rhrt", "Briain Br") // When updating a keyvalue pair that has moved because of colision it does not update it 
