@@ -171,6 +171,44 @@ class HashMap {
         }
     }
 
+    values() {
+        const valuesArray = [];
+        let counter = 0;
+
+
+        for (let i = 0; i < this.capacity; i++) {
+
+            if(counter === this.size) {
+                return valuesArray;
+            }
+
+            if (this.hashMap[i] === undefined) {
+
+            } else if (this.hashMap[i] !== undefined) {
+                valuesArray.push(this.hashMap[i][1])
+                counter++;
+            }
+        }
+    }
+    
+    entries() {
+        const pairsArray = [];
+        let counter = 0;
+
+        for (let i = 0; i < this.capacity; i++) {
+
+            if(counter === this.size) {
+                return pairsArray;
+            }
+
+            if (this.hashMap[i] === undefined) {
+
+            } else if (this.hashMap[i] !== undefined) {
+                pairsArray.push([this.hashMap[i][0], this.hashMap[i][1]])
+                counter++;
+            }
+        }
+    }
 };
 
 const myHash = new HashMap;
@@ -185,3 +223,5 @@ console.log(myHash.has("grifllgrut"));
 console.log(myHash.length());
 console.log(myHash.hashMap)
 console.log(myHash.keys())
+console.log(myHash.values());
+console.log(myHash.entries())
