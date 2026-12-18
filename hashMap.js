@@ -43,6 +43,7 @@ class HashMap {
                 } 
 
                 this.hashMap[index+i] = [key, value];
+                this.size++;
                 i = undefined;
                 console.log('exited')
 
@@ -122,6 +123,7 @@ class HashMap {
 
         if(this.hashMap[index][0] === key) {
             this.hashMap.splice(index, 1);
+            this.size--;
             return true;
 
         } else {
@@ -133,12 +135,16 @@ class HashMap {
 
                 if(this.hashMap[index+i][0] === key) {       
                     this.hashMap.splice(index, 1);
+                    this.size--;
                     return true;
                 }
             }
         }
     }
 
+    length() {
+        return myHash.size;
+    }
 
 };
 
@@ -147,7 +153,9 @@ myHash.set("grillgrut", "Dylan Silva");
 myHash.set("grillgrut", "Dylan Sil");
 myHash.set("rhrt", "Briain Bruh") 
 myHash.set("rhrt", "Briain Br") 
+myHash.set("Ron", "Briain Br") 
 console.log(myHash.get("rhrt"));
 console.log(myHash.has("grifllgrut"));
-console.log(myHash.remove("grillgfrut"));
+
+console.log(myHash.length());
 console.log(myHash.hashMap)
