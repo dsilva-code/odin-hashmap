@@ -1,7 +1,7 @@
 class HashMap {
-    constructor(loadFactor) {
+    constructor(loadFactor, capacity = 16) {
         this.loadFactor = loadFactor;
-        this.capacity = 16;
+        this.capacity = capacity;
         this.hashMap = [];
         this.size = 0;
     }
@@ -27,14 +27,13 @@ class HashMap {
     }
 
     set(key, value) {
-        //check load factor and double it
+
+
 
         const index = this.hash(key);
-
+        console.log(index);
+        console.log(this.capacity);
         for (let i = 0; i < this.capacity; i++) {
-
-            console.log(i);
-            console.log(index);
 
             if (this.hashMap[index+i] === undefined) {
 
@@ -44,8 +43,16 @@ class HashMap {
 
                 this.hashMap[index+i] = [key, value];
                 this.size++;
+
+                if ((this.size/this.capacity) > this.loadFactor) {
+                    this.capacity = this.capacity * 2;
+                    this.resize()
+                    //then call the resize which will create a new array with the new capacity using the previous values so they fit within and can get updated properly
+                    //or capacity is decided after or event better within the funciton
+
+                }
                 i = undefined;
-                console.log('exited')
+
 
             } else if (this.hashMap[index+i] !== undefined) { //Checks for same key to update value
 
@@ -54,14 +61,20 @@ class HashMap {
                 } 
 
                 if(this.hashMap[index+i][0] === key) {       
-                    console.log('matched');
+
                     this.hashMap[index+i] = [key, value];
+
+                    if ((this.size/this.capacity) > this.loadFactor) {
+
+
+                        this.capacity = this.capacity * 2;
+                    }
+
                     i = undefined;
                 }
             }
         }
         
-        console.log(this.hashMap)
     }
 
     get(key) {
@@ -82,7 +95,6 @@ class HashMap {
                 }
 
                 if(this.hashMap[index+i][0] === key) {       
-                    console.log('matched');
                     return this.hashMap[index+i][1];
                 }
             }
@@ -143,12 +155,14 @@ class HashMap {
     }
 
     length() {
-        return myHash.size;
+        return this.size;
     }
 
     clear() {
         const emptyHashMap = [];
         this.hashMap = emptyHashMap;
+        this.size = 0;
+        console.log("Erased")
     }
 
     keys() {
@@ -209,19 +223,46 @@ class HashMap {
             }
         }
     }
+
+    resize() {
+
+        console.log("resizing");
+        const allPairs = this.entries();
+        console.log(allPairs);
+
+        this.clear();
+        
+        for (let i = 0; i < allPairs.length; i++) {
+            this.set(allPairs[i][0], allPairs[i][1]);
+        }
+    }
+
 };
 
-const myHash = new HashMap;
-myHash.set("grillgrut", "Dylan Silva");
-myHash.set("grillgrut", "Dylan Sil");
-myHash.set("rhrt", "Briain Bruh") 
-myHash.set("rhrt", "Briain Br") 
-myHash.set("Ron", "Briain Br") 
-console.log(myHash.get("rhrt"));
-console.log(myHash.has("grifllgrut"));
+const test = new HashMap(0.75);
+test.set('apple', 'red')
+test.set('banana', 'yellow')
+test.set('carrot', 'orange')
+test.set('dog', 'brown')
+test.set('elephant', 'gray')
+test.set('frog', 'green')
+test.set('grape', 'purple')
+test.set('hat', 'black')
+test.set('ice cream', 'white')
+test.set('jacket', 'blue')
+test.set('kite', 'pink')
+test.set('lion', 'golden')
 
-console.log(myHash.length());
-console.log(myHash.hashMap)
-console.log(myHash.keys())
-console.log(myHash.values());
-console.log(myHash.entries())
+test.set('lion', 'bright yellow')
+test.set('kite', 'bright pink')
+
+
+test.set('moon', 'silver') //should be size 13 thus a resize is in order
+
+test.set('elephant', 'bright gray') //this is not correctly finding its original id to assign the new value
+console.log(test.hashMap);
+
+console.log(test.get("lion"));
+console.log(test.has("lion"));
+console.log(test.length());
+console.log(test.entries());
