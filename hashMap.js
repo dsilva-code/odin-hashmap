@@ -33,36 +33,58 @@ class HashMap {
 
         for (let i = 0; i < this.capacity; i++) {
 
-            if (index < 0 || index >= this.capacity) {
-                throw new Error("Trying to access index out of bounds");
-            } 
-
             console.log(i);
             console.log(index);
 
             if (this.hashMap[index+i] === undefined) {
+
+                if (index < 0 || index >= this.capacity) {
+                    throw new Error("Trying to access index out of bounds");
+                } 
+
                 this.hashMap[index+i] = [key, value];
                 i = undefined;
                 console.log('exited')
 
-            } else if (this.hashMap[index] !== undefined) { //Checks for same key to update value
-                if(this.hashMap[index][0] === key){       
+            } else if (this.hashMap[index+i] !== undefined) { //Checks for same key to update value
+
+                if (index < 0 || index >= this.capacity) {
+                    throw new Error("Trying to access index out of bounds");
+                } 
+
+                if(this.hashMap[index+i][0] === key) {       
                     console.log('matched');
-                    this.hashMap[index] = [key, value];
+                    this.hashMap[index+i] = [key, value];
                     i = undefined;
                 }
             }
         }
-
-
-
-
-
-
-        //Need logic for collision
-        
         
         console.log(this.hashMap)
+    }
+
+    get(key) {
+        const index = this.hash(key);
+
+        if(this.hashMap[index] === undefined) {
+            return undefined;
+        }
+
+        if(this.hashMap[index][0] === key) {
+            return this.hashMap[index][1];
+        } else {
+
+            for (let i = 1; i < this.capacity; i++) {
+                if(this.hashMap[index+i] === undefined) {
+                    return undefined;
+                }
+
+                if(this.hashMap[index+i][0] === key) {       
+                    console.log('matched');
+                    return this.hashMap[index+i][1];
+                }
+            }
+        }
     }
 };
 
@@ -70,4 +92,5 @@ const myHash = new HashMap;
 myHash.set("grillgrut", "Dylan Silva");
 myHash.set("grillgrut", "Dylan Sil");
 myHash.set("rhrt", "Briain Bruh") 
-myHash.set("rhrt", "Briain Br") // When updating a keyvalue pair that has moved because of colision it does not update it 
+myHash.set("rhrt", "Briain Br") 
+console.log(myHash.get("rhrt"));
