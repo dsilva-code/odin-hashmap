@@ -72,6 +72,7 @@ class HashMap {
 
         if(this.hashMap[index][0] === key) {
             return this.hashMap[index][1];
+
         } else {
 
             for (let i = 1; i < this.capacity; i++) {
@@ -86,6 +87,31 @@ class HashMap {
             }
         }
     }
+
+        has(key) {
+        const index = this.hash(key);
+
+        if(this.hashMap[index] === undefined) {
+            return false;
+        }
+
+        if(this.hashMap[index][0] === key) {
+            return true;
+
+        } else {
+
+            for (let i = 1; i < this.capacity; i++) {
+                if(this.hashMap[index+i] === undefined) {
+                    return false;
+                }
+
+                if(this.hashMap[index+i][0] === key) {       
+                    console.log('matched');
+                    return true;
+                }
+            }
+        }
+    }
 };
 
 const myHash = new HashMap;
@@ -94,3 +120,4 @@ myHash.set("grillgrut", "Dylan Sil");
 myHash.set("rhrt", "Briain Bruh") 
 myHash.set("rhrt", "Briain Br") 
 console.log(myHash.get("rhrt"));
+console.log(myHash.has("grifllgrut"));
